@@ -1,37 +1,5 @@
 [
     {
-        "title":  "Café Bustelo Espresso",
-        "images":  [
-                       "coffees/Caf%C3%A9%20Bustelo%20Espresso/71npuDkM43L._AC_SL1500_.jpg",
-                       "coffees/Caf%C3%A9%20Bustelo%20Espresso/81GlogbGAiL._AC_SL1500_.jpg",
-                       "coffees/Caf%C3%A9%20Bustelo%20Espresso/81hOyZSj7GL._AC_SL1500_.jpg",
-                       "coffees/Caf%C3%A9%20Bustelo%20Espresso/91Gc4t0bSZL._AC_SL1500_.jpg",
-                       "coffees/Caf%C3%A9%20Bustelo%20Espresso/91-wddqAdBL._AC_SL1500_.jpg"
-                   ]
-    },
-    {
-        "title":  "Grumpy Mule High and Mighty Espresso Blend",
-        "images":  [
-                       "coffees/Grumpy%20Mule%20High%20and%20Mighty%20Espresso%20Blend/7188U%2BnlosL._AC_SL1500_.jpg",
-                       "coffees/Grumpy%20Mule%20High%20and%20Mighty%20Espresso%20Blend/71tuZ%2B86LmL._AC_SL1500_.jpg"
-                   ]
-    },
-    {
-        "title":  "Illy Espresso Coffee Medium Roast",
-        "images":  [
-                       "coffees/Illy%20Espresso%20Coffee%20Medium%20Roast/51jgyqhkuqL._AC_SL1500_.jpg",
-                       "coffees/Illy%20Espresso%20Coffee%20Medium%20Roast/61O%2Bt6CJBQL._AC_SL1001_.jpg",
-                       "coffees/Illy%20Espresso%20Coffee%20Medium%20Roast/61TVQHUvnKL._AC_SL1500_.jpg"
-                   ]
-    },
-    {
-        "title":  "Kimbo Intenso",
-        "images":  [
-                       "coffees/Kimbo%20Intenso/711PYh%2B2OKL._AC_SL1500_.jpg",
-                       "coffees/Kimbo%20Intenso/71ElHJYAYBL._AC_SL1500_.jpg"
-                   ]
-    },
-    {
         "title":  "Lavazza Decaf",
         "images":  [
                        "coffees/Lavazza%20Decaf/51fsIJm4vHL._AC_SL1000_.jpg",
@@ -42,25 +10,24 @@
                    ]
     },
     {
+        "title":  "Passaparola Risveglio",
+        "images":  [
+                       "coffees/Passaparola%20Risveglio/Passaparola_Risveglio_250g.jpg",
+                       "coffees/Passaparola%20Risveglio/Screenshot%202026-12-12%20142807.png"
+                   ]
+    },
+    {
+        "title":  "Passaparola Tuono",
+        "images":  [
+                       "coffees/Passaparola%20Tuono/Tuono_250g_Dose_Passaparola.avif",
+                       "coffees/Passaparola%20Tuono/z.png"
+                   ]
+    },
+    {
         "title":  "Segafredo Zanetti Intermezzo",
         "images":  [
                        "coffees/Segafredo%20Zanetti%20Intermezzo/4GK_Intermezzo_Segafredo_Ground_250g_1024x1024.webp",
                        "coffees/Segafredo%20Zanetti%20Intermezzo/gc-segafredo-250g-intermezzo-1204.webp"
-                   ]
-    },
-    {
-        "title":  "Twinings Earl Grey",
-        "images":  [
-                       "coffees/Twinings%20Earl%20Grey/081mo951X4aL._AC_SL1500_.jpg",
-                       "coffees/Twinings%20Earl%20Grey/41bJyo73uHL._AC_.jpg",
-                       "coffees/Twinings%20Earl%20Grey/41FRHSbRsLL._AC_.jpg"
-                   ]
-    },
-    {
-        "title":  "Yorkshire Tea",
-        "images":  [
-                       "coffees/Yorkshire%20Tea/71jMvotCmrL._AC_SL1181_.jpg",
-                       "coffees/Yorkshire%20Tea/71mh5JmphRL._AC_SL1280_.jpg"
                    ]
     }
 ]

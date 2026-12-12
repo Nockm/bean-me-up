@@ -27,10 +27,10 @@ To remove a coffee, move its entire folder from `coffees/` to `archive/`. To bri
 
 After any folder or image change:
 
-1. Double-click **generate-manifest.bat** on Windows. It uses built-in Windows PowerShell and writes `coffees.json`, including all image paths. It works from any working directory and handles spaces and Unicode names. It pauses so you can read the result.
-2. Commit and push the changed folders **and coffees.json** to GitHub.
+1. Double-click **generate-manifest.bat** on Windows. It uses built-in Windows PowerShell and writes `coffees.json`, including all image paths. Each successful run also advances the displayed version, offline cache version, and package patch number. It works from any working directory and handles spaces and Unicode names. It pauses so you can read the result.
+2. Commit and push the changed folders, `coffees.json`, and any version updates in `index.html`, `sw.js`, and `package.json` to GitHub.
 
-The batch file uses `scripts/generate-manifest.ps1`; keep both in the repository. On machines with Node.js 20+, `npm run manifest` is an alternative with no dependencies. If a managed Windows machine forbids PowerShell scripts, use the Node.js alternative or ask its administrator.
+The batch file uses `scripts/generate-manifest.ps1`. Keep both in the repository. On machines with Node.js 20+, `npm run manifest` regenerates just the catalog with no dependencies. If a managed Windows machine forbids PowerShell scripts, use the Node.js alternative or ask its administrator.
 
 Three sample coffee folders are included; replace them with your own. One coffee and an empty menu are supported. The website reads the saved manifest, so changes do not appear until you regenerate and publish it.
 

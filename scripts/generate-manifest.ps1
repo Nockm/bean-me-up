@@ -2,9 +2,30 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $coffeeRoot = Join-Path $root 'coffees'
-$destination = Join-Path $root 'coffees.json'
-$temporary = Join-Path $root ('coffees-' + [guid]::NewGuid().ToString() + '.tmp')
+$versionPatterns = [ordered]@{
+    'index.html'   = '(?<=<span class="app-version">Version )[0-9]+(?=</span>)'
+    'sw.js'        = "(?<=const CACHE = 'bean-me-up-v)[0-9]+(?=';)"
+    'package.json' = '(?<="version": "[0-9]+\.[0-9]+\.)[0-9]+(?=")'
+}
+$updates = [ordered]@{}
+$originals = @{}
+$written = @()
+$encoding = New-Object Text.UTF8Encoding($false)
 try {
+    $version = 0
+    foreach ($file in $versionPatterns.Keys) {
+        $path = Join-Path $root $file
+        $originals[$path] = [IO.File]::ReadAllText($path)
+        $matchesInFile = [regex]::Matches($originals[$path], $versionPatterns[$file])
+        if ($matchesInFile.Count -ne 1) { throw "Expected one version number in $file." }
+        $version = [Math]::Max($version, [int]$matchesInFile[0].Value)
+    }
+    $version++
+    foreach ($file in $versionPatterns.Keys) {
+        $path = Join-Path $root $file
+        $updates[$path] = [regex]::Replace($originals[$path], $versionPatterns[$file], [string]$version)
+    }
+
     $coffees = @(
         foreach ($folder in (Get-ChildItem -LiteralPath $coffeeRoot -Directory | Where-Object { -not $_.Name.StartsWith('.') } | Sort-Object Name)) {
             $images = @(
@@ -19,12 +40,26 @@ try {
         }
     )
     $json = ConvertTo-Json -InputObject $coffees -Depth 5
-    [IO.File]::WriteAllText($temporary, $json + [Environment]::NewLine, (New-Object Text.UTF8Encoding($false)))
+    $destination = Join-Path $root 'coffees.json'
+    $temporary = Join-Path $root ('coffees-' + [guid]::NewGuid().ToString() + '.tmp')
+    [IO.File]::WriteAllText($temporary, $json + [Environment]::NewLine, $encoding)
+    foreach ($path in $updates.Keys) {
+        [IO.File]::WriteAllText($path, $updates[$path], $encoding)
+        $written += $path
+    }
     Move-Item -LiteralPath $temporary -Destination $destination -Force
     Write-Host ('Updated coffees.json: ' + $coffees.Count + ' available coffees.')
+    Write-Host "Updated to Version $version (offline cache v$version, package patch $version)."
 } catch {
-    Write-Error $_
+    foreach ($path in $written) {
+        try {
+            [IO.File]::WriteAllText($path, $originals[$path], $encoding)
+        } catch {
+            Write-Warning "Could not restore ${path}: $_"
+        }
+    }
+    Write-Error -ErrorAction Continue $_
     exit 1
 } finally {
-    if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Force }
+    if ($temporary -and (Test-Path -LiteralPath $temporary)) { Remove-Item -LiteralPath $temporary -Force }
 }

@@ -6,5 +6,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Ready to commit and push your coffee folders and coffees.json.
+echo Ready to commit and push your coffee folders, coffees.json, index.html, sw.js, and package.json.
 pause
