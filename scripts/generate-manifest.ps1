@@ -35,7 +35,16 @@ try {
                     ForEach-Object { 'coffees/' + [Uri]::EscapeDataString($folder.Name) + '/' + [Uri]::EscapeDataString($_.Name) }
             )
             if ($images.Count -gt 0) {
-                [pscustomobject]@{ title = $folder.Name; images = $images }
+                $coffee = [ordered]@{ title = $folder.Name; images = $images }
+                $details = Join-Path $folder.FullName 'card.json'
+                if (Test-Path -LiteralPath $details -PathType Leaf) {
+                    try {
+                        $coffee['facts'] = Get-Content -LiteralPath $details -Raw -Encoding UTF8 | ConvertFrom-Json
+                    } catch {
+                        throw "Could not read ${details}: $_"
+                    }
+                }
+                [pscustomobject]$coffee
             }
         }
     )

@@ -25,7 +25,9 @@ Supported images: SVG, PNG, JPG, JPEG, WebP, GIF, AVIF. Square or portrait main 
 
 To remove a coffee, move its entire folder from `coffees/` to `archive/`. To bring it back, move it back. Nothing inside `archive/` is scanned. Archived files are not private when published from the repository root.
 
-After any folder or image change:
+To add facts to a card, put an optional `card.json` in its photo folder. Use text values for `blend`, `roast`, `intensity`, and `notes`. Include `source` to record where the facts came from. Leave out fields you don't have. The facts move with the photos when you archive or restore the coffee.
+
+After any folder, image, or card data change:
 
 1. Double-click **generate-manifest.bat** on Windows. It uses built-in Windows PowerShell and writes `coffees.json`, including all image paths. Each successful run also advances the displayed version, offline cache version, and package patch number. It works from any working directory and handles spaces and Unicode names. It pauses so you can read the result.
 2. Commit and push the changed folders, `coffees.json`, and any version updates in `index.html`, `sw.js`, and `package.json` to GitHub.

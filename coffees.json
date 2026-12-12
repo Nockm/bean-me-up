@@ -7,27 +7,55 @@
                        "coffees/Lavazza%20Decaf/71WVq6KIcuL._AC_SL1500_.jpg",
                        "coffees/Lavazza%20Decaf/71YZG888RgL._AC_SL1500_.jpg",
                        "coffees/Lavazza%20Decaf/81T2fQyGYAL._AC_SL1500_.jpg"
-                   ]
+                   ],
+        "facts":  {
+                      "blend":  "Arabica \u0026 Robusta",
+                      "roast":  "Medium",
+                      "intensity":  "3/10",
+                      "notes":  "Almond, honey",
+                      "source":  "Pack and product images"
+                  }
     },
     {
         "title":  "Passaparola Risveglio",
         "images":  [
                        "coffees/Passaparola%20Risveglio/Passaparola_Risveglio_250g.jpg",
                        "coffees/Passaparola%20Risveglio/Screenshot%202026-12-12%20142807.png"
-                   ]
+                   ],
+        "facts":  {
+                      "blend":  "70% Arabica / 30% Robusta",
+                      "roast":  "Dark",
+                      "intensity":  "Strong",
+                      "notes":  "Chocolate, malt",
+                      "source":  "Tin and Espresso International product screenshot"
+                  }
     },
     {
         "title":  "Passaparola Tuono",
         "images":  [
                        "coffees/Passaparola%20Tuono/Tuono_250g_Dose_Passaparola.avif",
                        "coffees/Passaparola%20Tuono/z.png"
-                   ]
+                   ],
+        "facts":  {
+                      "blend":  "20% Arabica / 80% Robusta",
+                      "roast":  "Dark",
+                      "intensity":  "Strong",
+                      "notes":  "Chocolate, nuts",
+                      "source":  "Tin and Espresso International product screenshot"
+                  }
     },
     {
         "title":  "Segafredo Zanetti Intermezzo",
         "images":  [
                        "coffees/Segafredo%20Zanetti%20Intermezzo/4GK_Intermezzo_Segafredo_Ground_250g_1024x1024.webp",
                        "coffees/Segafredo%20Zanetti%20Intermezzo/gc-segafredo-250g-intermezzo-1204.webp"
-                   ]
+                   ],
+        "facts":  {
+                      "blend":  "Arabica \u0026 Robusta",
+                      "roast":  "Dark",
+                      "intensity":  "12/13",
+                      "notes":  "Maple syrup, dark chocolate, black tea",
+                      "source":  "Pack photos and Segafredo product listings"
+                  }
     }
 ]

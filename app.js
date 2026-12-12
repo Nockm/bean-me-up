@@ -5,6 +5,12 @@ const counter = document.querySelector('#counter');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
 const picker = document.querySelector('.coffee-picker');
+const factLabels = [
+  ['blend', 'Blend'],
+  ['roast', 'Roast'],
+  ['intensity', 'Intensity'],
+  ['notes', 'Tasting notes']
+];
 let coffees = [];
 let selected = 0;
 let cards = [];
@@ -69,6 +75,21 @@ async function load() {
       });
       const title = document.createElement('h2'); title.textContent = coffee.title;
       card.append(imageOpen, title);
+      const facts = document.createElement('dl');
+      facts.className = 'card-facts';
+      for (const [key, label] of factLabels) {
+        const value = coffee.facts?.[key];
+        if (typeof value !== 'string' || !value.trim()) continue;
+        const row = document.createElement('div');
+        row.className = `card-fact card-fact--${key}`;
+        const term = document.createElement('dt');
+        term.textContent = label;
+        const description = document.createElement('dd');
+        description.textContent = value;
+        row.append(term, description);
+        facts.append(row);
+      }
+      if (facts.childElementCount) card.append(facts);
       card.addEventListener('click', () => { if (card.dataset.position !== 'active') choose(index); });
       deck.append(card); return card;
     });

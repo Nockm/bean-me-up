@@ -54,3 +54,44 @@ main{min-height:calc(100svh - 36px - env(safe-area-inset-bottom));min-height:cal
 .app-meta{margin:0;min-height:calc(36px + env(safe-area-inset-bottom));padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;line-height:16px;color:var(--muted)}
 .app-version{flex-shrink:0;white-space:nowrap}
 .card-top{font-size:12px;letter-spacing:.5px}
+
+.deck{
+  display:grid;
+  justify-items:center;
+  height:auto;
+  min-height:calc(var(--card-height) + 68px);
+  padding:18px 0 50px;
+}
+.card{
+  position:relative;
+  grid-area:1 / 1;
+  top:auto;
+  left:auto;
+  height:auto;
+  min-height:var(--card-height);
+  transform:none;
+}
+.card[data-position="active"]{transform:rotate(-2deg)}
+.card[data-position="previous"]{transform:translateX(calc(-1 * var(--card-spread))) translateY(19px) rotate(-13deg)}
+.card[data-position="next"]{transform:translateX(var(--card-spread)) translateY(19px) rotate(11deg)}
+.card[data-position="hidden"]{transform:scale(.9)}
+.card-facts{
+  margin:8px 0 0;
+  text-align:left;
+  font-size:12px;
+  line-height:1.3;
+  border:1px solid #d8d6c6;
+  border-radius:7px;
+  overflow:hidden;
+}
+.card-fact{
+  display:grid;
+  grid-template-columns:72px minmax(0,1fr);
+  gap:6px;
+  padding:6px 8px;
+}
+.card-fact + .card-fact{border-top:1px solid #dedccd}
+.card-fact dt{font-weight:600;color:#616654}
+.card-fact dd{margin:0;overflow-wrap:anywhere}
+.card-fact--blend{background:#e8ebdc;font-weight:700}
+.card-fact--blend dt{color:inherit}
